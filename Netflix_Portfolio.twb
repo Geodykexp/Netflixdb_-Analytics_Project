@@ -43,7 +43,7 @@
       <connection class='federated'>
         <named-connections>
           <named-connection caption='movie_views' name='textscan.1rx58820sacqhq1bean7v0c06cbo'>
-            <connection class='textscan' directory='C:/Users/geody/Documents/DATA SCIENCE &amp; PROGRAMMING/IBM Skillbuild/SQL/PROJECTS/Netflix_Database_ Analytics_Project/Cleaned_dataset' filename='movie_views.csv' password='' server='' workgroup-auth-mode='as-is' />
+            <connection class='textscan' directory='C:/Users/geody/Documents/DATA SCIENCE &amp; PROGRAMMING/IBM Skillbuild/SQL/PROJECTS/Netflixdb_ Analytics_Project/Cleaned_dataset' filename='movie_views.csv' password='' server='' workgroup-auth-mode='as-is' />
           </named-connection>
           <named-connection caption='localhost' name='mysql.1e9xqrz0ut9ku3129f9uy1u94jzh'>
             <connection class='mysql' dbname='netflixdb' odbc-native-protocol='' one-time-sql='' port='3306' server='localhost' source-charset='' username='root' />
@@ -58848,8 +58848,8 @@
         <devicelayout auto-generated='true' name='Phone'>
           <size maxheight='1300' minheight='1300' sizing-mode='vscroll' />
           <zones>
-            <zone h='100000' id='56' type-v2='layout-basic' w='100000' x='0' y='0'>
-              <zone h='84000' id='55' param='vert' type-v2='layout-flow' w='84000' x='8000' y='8000'>
+            <zone h='100000' id='58' type-v2='layout-basic' w='100000' x='0' y='0'>
+              <zone h='84000' id='57' param='vert' type-v2='layout-flow' w='84000' x='8000' y='8000'>
                 <zone fixed-size='280' h='41284' id='31' is-fixed='true' name='TV Shows | Hours vs. Views' w='48190' x='50667' y='11583'>
                   <zone-style>
                     <format attr='border-color' value='#444444' />
