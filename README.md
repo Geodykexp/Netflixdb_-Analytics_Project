@@ -1,4 +1,4 @@
-# Netflix Database and Analytics Project
+# Netflix Database Analytics Project
 
 This project analyzes Netflix content and viewing-performance data using MySQL, Python, and Tableau. It includes a relational database schema, raw and cleaned datasets, SQL analysis queries, a data-cleaning notebook, and Tableau dashboards.
 
