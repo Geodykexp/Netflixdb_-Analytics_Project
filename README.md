@@ -18,7 +18,7 @@ This project analyzes Netflix content and viewing-performance data using MySQL, 
   - `Cleaned_dataset/Netflix_3_Dashboards.twb` and `Netflix_3_Dashboards.twbx` contain three dashboards built from `netflix_dashboard_data.csv`.
 - **Documentation**
   - `Netflix ERD.png` shows the database relationships.
-  - `Netflixdb.docx`, `Tableau_Insights.docx`, and `References.docx` contain analysis notes and references.
+  - `Netflixdb.docx`, `Tableau_Insights.docx`, and `References.docx` contains analysis notes and references.
 
 ## Dataset Overview
 
@@ -46,7 +46,7 @@ The MySQL database uses four related tables:
 - `season` — season metadata, season number, runtime, release date, and the owning `tv_show_id`.
 - `view_summary` — viewing results for a period, including duration, dates, hours viewed, views, rank, and cumulative weeks in the top 10.
 
-`view_summary` uses a mutually exclusive relationship:
+`view_summary` uses a *mutually exclusive relationship*:
 
 - Movie records have a populated `movie_id` and a null `season_id`.
 - TV-season records have a populated `season_id` and a null `movie_id`.
@@ -91,7 +91,9 @@ The query file uses MySQL syntax, including `YEAR()`, `MONTH()`, `RANK()`, and `
    mysql -u root -p netflixdb < netflixdb.sql
    ```
 
-The generated SQL file includes table creation, indexes, foreign keys, and insert statements. If the database already exists, use a new database name or remove existing tables before importing.
+The generated SQL file includes table creation, indexes, foreign keys, and insert statements. If the database already exists, use a new database name or remove existing tables before importing. 
+
+The sql is used to analyze the dataset and understand the performance metrics that is in the data. Also, this sql code can be connected to the Tableau visualization that is also present in this project to help with understanding the ERD and the overall relationshoip in the schema. 
 
 ## Python Cleaning Workflow
 
