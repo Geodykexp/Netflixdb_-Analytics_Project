@@ -510,3 +510,142 @@ WHERE TABLE_SCHEMA = 'netflixdb'
 	AND TABLE_NAME = 'view_summary'
     AND COLUMN_NAME = 'season_id';
 
+
+-- Checking key metrics for Tableau
+-- N/B: COUNT(id) excludes NULL values.
+
+select COUNT(hours_viewed)
+from view_summary vs;
+
+select COUNT(views) 
+from view_summary vs;
+
+select COUNT(id) from season;
+
+select count(id) from tv_show;
+
+select COUNT(id) from movie;
+
+-- KPI Card				Measure
+-- Total Movies			COUNTD(movie.id)
+-- Total TV Shows		COUNTD(tv_show.id)
+-- Total Viewing Hours	SUM(hours_viewed)
+-- Total Views			SUM(views)
+-- Total Seasons		COUNTD(season.id)
+
+
+-- KPI For Movies
+select count(*) as total_movies
+from movie;
+
+select sum(hours_viewed) as total_viewing_hours
+from view_summary where movie_id is not null;
+
+select sum(views) as total_views
+from view_summary where movie_id is not null;
+
+select avg(hours_viewed) as avg_viewing_hours
+from view_summary where movie_id is not null;
+
+select avg(views) as avg_views
+from view_summary where movie_id is not null;
+
+select 
+sum(vs.hours_viewed) as total_viewing_hours,
+sum(vs.views) as total_views,
+count(distinct m.id) as total_movies
+from 
+movie m
+join view_summary vs on vs.movie_id = m.id
+order by total_viewing_hours;
+
+
+-- KPI For TV_Shows using Join
+select count(*) as total_tv_shows
+from tv_show;
+
+select 
+sum(vs.hours_viewed) as total_viewing_hours,
+sum(vs.views) as total_views,
+count(distinct tv.id) as total_tv_shows
+from 
+view_summary vs
+join season s on vs.season_id = s.id
+join tv_show tv on s.tv_show_id = tv.id
+order by total_viewing_hours;
+
+
+-- KPI For seasons using Join
+select count(*) as total_seasons
+from season;
+
+select 
+sum(vs.hours_viewed) as total_viewing_hours,
+sum(vs.views) as total_views,
+count(distinct s.id) as total_seasons
+from view_summary vs
+join season s on vs.season_id = s.id 
+order by total_viewing_hours;
+
+-- Shows tv_shows and their number of season
+select
+	s.title,
+    s.tv_show_id,
+    COUNT(*) AS total_seasons
+FROM season s
+GROUP BY s.tv_show_id, s.title
+ORDER BY total_seasons DESC;
+
+
+-- nof of tv_show with no season
+SELECT
+    COUNT(*) AS shows_without_seasons
+FROM tv_show t
+LEFT JOIN season s
+    ON t.id = s.tv_show_id
+WHERE s.tv_show_id IS NULL;
+
+
+-- Viewing tv_shows with only one season.
+select count(
+select
+	s.tv_show_id,
+	COUNT(*) AS total_seasons
+FROM season s
+GROUP BY s.tv_show_id
+HAVING COUNT(*) = 1
+)
+
+
+-- Using Common Table Expression (CTE) to find tv_shows with one season
+with season_counts as(
+select 
+tv_show_id,
+count(*) as
+total_seasons
+from season
+group by tv_show_id
+)
+select count(*) as
+tv_shows_with_one_season
+from season_counts
+where total_seasons = 1;
+
+
+-- Using Common Table Expression (CTE) to find how many tv_shows have various season numbers
+with season_counts as(
+select 
+tv_show_id,
+count(*) as
+total_seasons
+from season
+)
+select count(*) as
+tv_shows_with_one_season
+from season_counts
+group by total_seasons 
+order by total_seasons;
+
+
+
+
