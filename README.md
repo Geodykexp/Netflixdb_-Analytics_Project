@@ -164,3 +164,9 @@ When moving a workbook to another computer, update its CSV data-source paths in 
 - `duration` values include `WEEKLY` and `SEMI_ANNUALLY`.
 - Some fields, including release dates and locale, are missing for some titles.
 - The raw and cleaned CSV folders contain overlapping copies; use `Dataset/` as the source and `Cleaned_dataset/` as the prepared-data location.
+
+## Analysis
+- From the analysis that was done, it can be deduced that many Netflix Tv_shows are canceled after the 1st season due to poor viewership and the few successful ones usually get more than 3 seasons. That is why the number of Seasons is just 2 times the total number of Tv_Shows which is quite suprising at first glance.
+
+
+
