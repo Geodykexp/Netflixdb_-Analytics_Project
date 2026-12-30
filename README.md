@@ -2,7 +2,7 @@
 
 This project analyzes Netflix content and viewing-performance data using MySQL, Python, and Tableau. It includes a relational database schema, raw and cleaned datasets, SQL analysis queries, a data-cleaning notebook, and Tableau dashboards.
 
-The Netflix ERD below:
+The Netflix database ERD below:
 ![Netflix database entity relationship diagram](Netflix%20ERD.png)
 
 ## Project Contents
